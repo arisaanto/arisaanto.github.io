@@ -2,7 +2,7 @@
 .splatdex-shell{width:min(100%,54rem)}
 .splatdex-home-media video{display:block;width:100%;height:auto;background:#fff}
 .splatdex-reader .article__header{padding-bottom:1.5rem}
-.splatdex-story{display:grid;gap:1.8rem;line-height:1.8}
+.splatdex-story{display:grid;gap:1.25rem;line-height:1.8}
 .splatdex-story p,.splatdex-story figure{margin:0;max-width:none}
 .splatdex-story figure{min-width:0}
 .splatdex-catalog-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:start}

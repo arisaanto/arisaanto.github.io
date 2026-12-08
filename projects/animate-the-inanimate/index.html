@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" class="animate-document">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Animate the Inanimate: a walking conversation with two figurines, each voice placed at its object with head-tracked spatial audio.">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <title>Animate the Inanimate — Aris Antoniadis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;600;700&amp;family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261104-9">
+    <link rel="stylesheet" href="/assets/css/animate.css?v=20261208-55">
+    <script src="/assets/js/animate-replay.js?v=20261208-55" defer></script>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+    <script type="module" src="/assets/js/animate-room3d.js?v=20261208-55"></script>
+  </head>
+  <body class="book-page">
+    <a class="skip-link" href="#article">Skip to article</a>
+    <nav class="article-nav shell animate-shell" aria-label="Primary navigation">
+      <a href="/">Aris Antoniadis</a>
+      <a href="/#projects">Back to Projects</a>
+    </nav>
+    <main id="article" class="article shell animate-shell book-reader animate-reader">
+      <header class="article__header">
+        <h1>Animate the Inanimate</h1>
+        <p class="article__lede">Conversational characters anchored to inanimate objects</p>
+        <p class="article__meta">Personal project, <time datetime="2026">2026</time></p>
+        <div class="article-actions">
+          <button class="icon-button icon-button--plain theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+            <svg class="icon theme-icon--moon" aria-hidden="true"><use href="/assets/icons.svg#moon"></use></svg>
+            <svg class="icon theme-icon--sun" aria-hidden="true"><use href="/assets/icons.svg#sun"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="article__body animate-story">
+        <p>The idea came out of a few things that overlapped this autumn. In Amsterdam I went to a two-night spatial sound event in a former harbour warehouse, once a cargo store and later a passenger terminal, which a sound company had fitted out with a spatial audio system, and it was the first time I had heard spatial audio live.</p>
+
+        <p>Around the same time Apple announced HomeView, a home hub that differs from a phone or a tablet in that it belongs to the household rather than to one person.<sup><a href="#note-1" aria-label="Note 1">1</a></sup> It recognises up to six people by face and voice and switches to whoever is using it, it notices someone approaching and changes what it shows depending on how close they are, and the standing version can be lifted by its stand and carried to another room. Together with Apple's research on ELEGNT, a lamp-like robot whose movements express its intentions and what it is attending to,<sup><a href="#note-2" aria-label="Note 2">2</a></sup> it looked to me like a glimpse of where home technology might be heading: a shared device, close to a personal robot for the home, that perceives the people around it and responds to how they move, and that the family carries to wherever it is needed, such as a teenager's desk, where it could act as a tutor during homework.</p>
+
+        <p>I was also reading several papers then, whose connection was not obvious at first. In the study by Cheng, Bloch and colleagues, seated participants talked with an AI agent whose voice moved around the room, rendered for each listener's tracked head and played through bone-conduction headphones, and the agent felt more present with spatial audio than without it.<sup><a href="#note-3" aria-label="Note 3">3</a></sup> Google's <em>Fields</em> gives each person and each device in a home an interaction field, an area much like the personal space people keep around themselves, sensed by radar, and because a person's field stretches ahead of them as they walk, a device can tell someone walking up to it from someone walking past and respond without a wake word.<sup><a href="#note-4" aria-label="Note 4">4</a></sup> The last two were about knowing where a person is with ordinary devices: MobilePoser estimates a person's pose and position from the motion sensors in a phone, a watch and earbuds,<sup><a href="#note-5" aria-label="Note 5">5</a></sup> and NaviNote locates a phone in a scanned space precisely enough for blind and low-vision people to leave notes at exact spots and find them again.<sup><a href="#note-6" aria-label="Note 6">6</a></sup></p>
+
+        <p>AI runs through all of these, and put together they led to a thought that I could try out with what I had at home: if a voice with a place in the room feels more present, an ordinary object given a voice and a character by a language model might feel present as well, and because objects can be picked up and carried, the character would travel with its object, much as I pictured HomeView travelling around a home. <em>Fields</em> offered a way for such objects to notice a person without a wake word, while MobilePoser and NaviNote suggested that a phone and a pair of earbuds might be enough to know where that person is and where they are looking. I had two figurines, a pewter Alexander the Great and a bronze guitarist, and I used them to find out whether these pieces fit together in one working experience and to learn the methods behind them by building it, with a study on other people as the next step.</p>
+
+        <div class="animate-pair">
+          <figure>
+            <div class="animate-window animate-window--portrait"><img src="/assets/images/animate-the-inanimate/alexander-on-the-cabinet.jpg" width="900" height="1200" alt="A small pewter figurine of Alexander the Great on an orange cabinet" loading="lazy"></div>
+            <figcaption>Alexander the Great, pewter</figcaption>
+          </figure>
+          <figure>
+            <div class="animate-window animate-window--portrait"><img src="/assets/images/animate-the-inanimate/guitarist-on-the-side-table.jpg" width="900" height="1200" alt="A thin bronze figurine of a guitarist on a glass side table" loading="lazy"></div>
+            <figcaption>The Guitarist, bronze</figcaption>
+          </figure>
+        </div>
+
+        <p>An early version played a guided scene, with lines triggered as I reached each figurine, which would suit a museum or a theme park where visitors follow a route. In a home people use their things as they please, so I replaced the script with the approach of <em>Fields</em>: walking up to a figurine and facing it starts a conversation, after which I can move the figurines, walk away, or ask whatever I like, since every answer is written live by a language model.</p>
+
+        <p>The guided version was close to Exhibot, a museum guide by Tsepapadakis and Gavalas that I came across once the project had started, in which visitors talk with a statue and hear its answers placed around them, using a head-worn motion sensor and a beacon at the exhibit.<sup><a href="#note-7" aria-label="Note 7">7</a></sup> Talking objects go back further, from Bederson's 1995 museum guide, which played audio according to where a visitor stood,<sup><a href="#note-8" aria-label="Note 8">8</a></sup> to London's Talking Statues, where passers-by scanned a tag and received a phone call from the statue,<sup><a href="#note-9" aria-label="Note 9">9</a></sup> and later work attached earphone sound to real objects and gave everyday belongings personas.<sup><a href="#note-10" aria-label="Note 10">10</a></sup> This project brings spatial voices, open conversation and engagement through movement together in a home, with two characters who overhear each other.</p>
+
+        <p>In the version shown here, each figurine has its own voice and character, with every answer written on my phone and played through my AirPods so that the voice seems to come from the figurine and stays there when I turn my head. A figurine greets me when I walk up and face it, answers in character, takes a nod or a shake of my head as yes or no, remembers both what it has said and what was said near it, and can overhear the other figurine.</p>
+
+        <p>It helps to keep three things apart: where a sound physically comes from, which here is always the earbuds, where it seems to come from, and whether the object itself seems to be speaking. Spatial audio can handle the second, while the third, which is what makes a character, depends on timing, on what is said and on how the voice itself sounds, as much as on where it is placed. The small hesitations, breaths and changes of pace of real speech are what voice models such as those from ElevenLabs are built to reproduce, and a voice that sounds like a person rather than a synthesiser may do as much as its position to make it seem that the object itself is talking.</p>
+
+        <h2 class="animate-section">How it works</h2>
+        <div class="animate-how">
+          <figure class="animate-how__photo">
+            <img src="/assets/images/animate-the-inanimate/phone-at-the-belt.jpg" width="1000" height="667" alt="Aris wearing AirPods, with a phone clipped at the belt, camera facing out" loading="lazy">
+          </figure>
+          <p>I wear AirPods and clip the phone at my belt with its camera facing out. To place a figurine, I point the phone at it and tap its head on the screen, and the depth sensor gives the point its voice comes from. A tap rarely lands exactly on the head, so each voice sits close to its figurine rather than precisely in it, which I accepted as close enough. While I do this, the phone saves a map of what its camera has seen together with the two points, and in later sessions it recognises the room from that map and restores both figurines.</p>
+        </div>
+
+        <p>Apple's ARKit then works out my position by matching what the camera sees against that saved map and following the phone's movement between frames, 60 times a second, and in the final take it never lost track of me. The full scan of the room behind the 3D model on this page came much later, made with Apple's RoomPlan, and when I aligned the take to it, the two figurines, 5.35 metres apart in the scan, came out 5.45 metres apart.</p>
+
+        <p>My first attempts kept the phone locked in a trouser pocket, but after six steps the estimate was already about 1.5 metres off. Without a camera the phone can only dead-reckon, counting each step as a peak in vertical acceleration and moving me one stride, about 0.6 metres, in the direction its gyroscope says I am walking. Since nothing outside the phone checks the estimate, every small error, whether a stride a little too short, a heading a few degrees off, a missed step or the phone shifting in the pocket, carries into each later step, and the drift keeps growing. Outdoors, GPS avoids this by measuring distances to satellites at known positions, and indoors, radio beacons at three or more known points could do the same, but my home has none, so the camera lets the room itself, as the phone has mapped it, serve as the fixed reference that pins the phone down again in every frame.</p>
+
+        <p>The AirPods report where my head points, including nods and shakes, and their microphone picks up my voice, which the phone transcribes on the device, taking a short silence as the end of my turn. From my position and head direction, the phone works out where each figurine is relative to my ears and renders its voice there with Apple's spatial audio mixer, which uses a generic model of the ears. Each doubling of distance makes a voice 2.5 decibels quieter, although the roughly 3 decibels measured in furnished rooms would have matched a real room better, since there reflections from walls and furniture keep a distant voice louder than the 6 decibels of open air would.<sup><a href="#note-11" aria-label="Note 11">11</a></sup></p>
+
+        <p>Each answer is written by Apple's on-device language model from a short description of the character, what that figurine has said and what it has overheard. ElevenLabs then voices it sentence by sentence, which lets an interrupted answer resume from the sentence where it stopped, while greetings and other fixed lines skip the language model, which lets them start almost at once.</p>
+
+        <h2 class="animate-section">One walk, replayed</h2>
+        <p>The replay below is the final take, six and a half minutes long, which followed a sequence of moments I had planned and tried out in earlier runs, with me as the only listener. The left panel shows the room rebuilt from the scan with my walk as the phone logged it, which you can drag to turn or watch through my eyes, along with the fields described in the next section as blue areas on the floor and each figurine's interest in me as a number. The right panel shows the same moment around my head, with where each voice was and which ear it reached first. With headphones on, <em>Spatial</em> plays what I heard and <em>Ordinary</em> plays the same voices without spatial audio.</p>
+
+        <section class="replay" data-replay data-src="/assets/data/animate-the-inanimate/final-take.json" aria-label="Replay of the final take">
+          <div class="replay__note"><div class="replay__mode" role="radiogroup" aria-label="Audio">
+              <button type="button" role="radio" aria-checked="true" data-mode="spatial">Spatial</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="ordinary">Ordinary</button>
+            </div>
+          </div>
+          <div class="replay__stage">
+            <div class="replay__room room3d" data-room3d data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
+              <img class="room3d__poster" src="/assets/images/animate-the-inanimate/room-poster.jpg" width="960" height="720" alt="" aria-hidden="true">
+              <canvas aria-label="The room in 3D with my walk, my head direction, each figurine's field and interest, and rings from whoever is speaking. Drag to turn the view, scroll to zoom"></canvas>
+              <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
+              <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
+              <span class="room3d__arrow" hidden aria-hidden="true"></span>
+              <span class="replay__label">In the room</span>
+              <div class="room3d__views" role="radiogroup" aria-label="View">
+                <button type="button" role="radio" aria-checked="true" data-view="angle">Angle</button>
+                <button type="button" role="radio" aria-checked="false" data-view="top">Plan</button>
+                <button type="button" role="radio" aria-checked="false" data-view="first">My eyes</button>
+              </div>
+            </div>
+            <div class="replay__head">
+              <canvas aria-label="Where each voice reached me, relative to my head, seen from above with the nose up"></canvas>
+              <span class="replay__label">Around my head</span>
+            </div>
+          </div>
+          <div class="replay__transcript" aria-live="off"></div>
+          <div class="replay__bar">
+            <button class="replay__play" type="button" aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="replay__track">
+              <canvas class="replay__timeline" aria-label="Timeline of what played, coloured by who was speaking. Click to jump"></canvas>
+              <div class="replay__marks" data-duration="394.46" aria-label="Moments">
+                <button type="button" data-t="29"><span>Greeting</span></button>
+                <button type="button" data-t="35.6"><span>Turning my head</span></button>
+                <button type="button" data-t="104"><span>Walking across</span></button>
+                <button type="button" data-t="175.6"><span>Circling the song</span></button>
+                <button type="button" data-t="235.8"><span>Walking away</span></button>
+                <button type="button" data-t="363.9"><span>Both at once</span></button>
+              </div>
+            </div>
+            <span class="replay__time">0:00</span>
+          </div>
+          <audio preload="none" data-mode="spatial"><source src="/assets/audio/animate-the-inanimate/final-take-spatial.m4a" type="audio/mp4"></audio>
+          <audio preload="none" data-mode="ordinary"><source src="/assets/audio/animate-the-inanimate/final-take-ordinary.m4a" type="audio/mp4"></audio>
+          <p class="replay__caption"><strong>Measured on the phone:</strong> my position and head direction, the words (mine as the speech recogniser heard them), and the sound sent to each ear. <strong>Computed from them:</strong> each figurine's interest. <strong>Drawn by hand:</strong> the room, from the scan and photographs, and the moment a carried figurine was picked up</p>
+        </section>
+
+        <h2 class="animate-section">Who speaks, and when</h2>
+        <p>A conversation starts without a wake word, following <em>Fields</em>. I carry a field of 1.2 metres that stretches ahead of me the faster I walk, each figurine has a field of 1.5 metres, and while I walk, a figurine's interest is how much the two overlap, measured as their intersection over their union. When I stand still, interest depends instead on how close I am and how directly I face the figurine. Greetings use two thresholds, as in <em>Fields</em>, with values I chose:<sup><a href="#note-4" aria-label="Note 4">4</a></sup> a figurine greets me once its interest stays above 0.55 for a second and lets go once it stays below 0.25 for two seconds. While I am walking, a greeting also requires my head to point within 40 degrees of the figurine, a condition I added after an earlier take greeted me as I walked past Alexander looking elsewhere. In the final take, a figurine took notice of me from 1.2 to 2.1 metres away while walking and from 1.0 to 1.8 metres when standing.</p>
+
+        <figure class="animate-figure fields">
+          <div class="fields__row">
+            <figure class="fields__moment">
+              <div class="room3d room3d--still" data-room3d data-clip="10,13.8" data-look="fields" data-focus="alexander" data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
+                <canvas aria-label="Walking past Alexander while looking away: our fields overlap and his interest rises to 0.3, but he lets me pass"></canvas>
+                <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
+                <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
+              </div>
+              <figcaption>Walking past, looking away</figcaption>
+            </figure>
+            <figure class="fields__moment">
+              <div class="room3d room3d--still" data-room3d data-clip="26.4,31.4" data-look="fields" data-focus="alexander" data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
+                <canvas aria-label="Walking up to Alexander while facing him: his interest rises to 0.94 and he greets me"></canvas>
+                <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
+                <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
+              </div>
+              <figcaption>Walking up, facing him</figcaption>
+            </figure>
+            <figure class="fields__moment">
+              <div class="room3d room3d--still" data-room3d data-clip="104,110" data-look="fields" data-focus="guitarist" data-az="-120" data-el="45" data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
+                <canvas aria-label="Walking quickly to the Guitarist while facing him: my field stretches ahead, his interest rises and he greets me"></canvas>
+                <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
+                <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
+              </div>
+              <figcaption>Walking quickly to the Guitarist</figcaption>
+            </figure>
+          </div>
+          <figcaption><strong>Three moments of the take, at real speed.</strong> The blue patch is where my field overlaps a figurine's, darker as its interest rises, and the grey wedge shows where my head points. Walking past Alexander while looking away, our fields overlap and his interest reaches 0.3, but he lets me pass, whereas walking up while facing him takes it to 0.94 and he greets me. A number turns blue when it counts towards a greeting</figcaption>
+        </figure>
+
+        <p>Once a conversation has started, it follows me through the room, so turning my back does not end it, and only walking up to the other figurine hands it over.</p>
+
+        <h2 class="animate-section">Does the voice come from the figurine?</h2>
+        <p>Over earbuds, spatial audio usually gets direction right and distance wrong, so a voice comes from the correct side but sounds close to the head, especially with a generic model of the ears like the one used here, and that matched what I heard. The recording of what the phone sent to the AirPods shows how direction reached my ears: of 48 lines spoken from one side, 45 reached the nearer ear first, by up to 0.67 milliseconds, which is close to the largest gap a human head produces, while the loudness difference between the ears was small, 0.7 decibels at the median. Direction was therefore carried mostly by timing rather than by one ear being louder.</p>
+
+        <p>When a figurine started speaking off to one side, my head had turned towards it by about 10° two seconds into the line, against almost no turn at random moments.</p>
+
+        <figure class="animate-figure animate-figure--narrow">
+          <img src="/assets/images/animate-the-inanimate/turning.png" width="2112" height="884" alt="Line chart: median degrees turned towards a voice, rising to about 10 degrees two seconds after a figurine starts speaking, against nearly zero at random moments" loading="lazy">
+          <figcaption><strong>Turning towards a voice.</strong> Median over 188 lines in 31 takes, against random moments in the same takes <span class="evidence">Computed from the phone's logs, one listener</span></figcaption>
+        </figure>
+
+        <h2 class="animate-section">Conversation</h2>
+        <p>Greetings and other fixed lines start within about a second, and across the 17 answers in the take, the first word came 0.6 seconds after I stopped speaking at the median and 9.1 seconds at the longest, when ElevenLabs was slow. When I carry a figurine somewhere else, I say so as I set it down, and its voice moves with it. Each figurine keeps track of what it has said, so if I cut an answer short by talking over it or walking to the other figurine, saying “continue” picks it up at the sentence where it stopped. It also remembers what was said near it, so the Guitarist can be asked what Alexander was talking about, and a figurine that overhears a remark about itself may answer back.</p>
+
+        <div class="answers" data-answers data-src="/assets/data/animate-the-inanimate/same-question.json">
+          <p class="answers__intro">The same questions in different takes:</p>
+          <div class="answers__questions" role="tablist" aria-label="Questions"></div>
+          <ol class="answers__list"></ol>
+        </div>
+
+
+        <h2 class="animate-section">Limitations</h2>
+        <p>This is one planned walk in my home, with me as both its designer and its only listener. The phone needs its saved map of the room and has to keep the room in view of its camera. Each voice sits only close to its figurine, where my tap put it, and moving a figurine means telling the app, which placed both moved figurines about 80 centimetres from where they actually stood. The head direction behind the sound was about a tenth of a second old, and the voices use a generic model of the ears and a generic reverberation, because reading a listener's own ear profile needs a permission from Apple that this project does not have. The on-device language model is small, about three billion parameters, and the voices come from a cloud service, so a slow connection delays answers. The microphone listens throughout, although only the figurines' words leave the phone.</p>
+
+        <h2 class="animate-section">What it could become</h2>
+        <p>The phone at my belt stands in for sensing that is moving into wearables: camera glasses are already on sale and Apple is reported to be testing AirPods with cameras.<sup><a href="#note-12" aria-label="Note 12">12</a></sup> With a camera at the head, neither the saved map nor the belt would be needed, since the device could recognise the figurine itself, follow it when it is moved and tell what I am looking at.</p>
+
+        <p>Because the voice belongs to the object rather than to a speaker, moving the object moves the character, which is what I had in mind with HomeView: Alexander could be carried to a desk to help someone with their history homework, and music could play from the Guitarist himself, wherever he is set down.</p>
+
+        <p>The characters themselves could go much further than the small language model built into the iPhone allows, since here each answer comes from a short description of the character and whatever that general model happens to know. A fuller version would give each character a model grounded in the record, so that Alexander could draw on the ancient biographies and on what historians have written since, answer in detail, and take a position on questions about the present from everything known about him, while the Guitarist could be built from the music and musicians his character draws on.</p>
+
+        <p>The same interaction would suit a statue in a museum that answers whoever stands in front of it, a sculpture in a public square, a character in a theme park that notices who walks up, or devices at home that respond to being approached rather than named, though each of these adds a problem this prototype avoids. In a museum, many visitors stand around one statue, so a character has to tell who is addressing it and whom to answer, as studied for spoken dialogue with several people at once,<sup><a href="#note-13" aria-label="Note 13">13</a></sup> and its answers would need to come from the collection's own records rather than from the model's general knowledge.</p>
+
+        <p>The voices would also need to sound as if they were in the room, whereas here they carry a fixed, generic reverberation, and listeners place a virtual sound outside the head less often when its acoustics differ from the room they stand in.<sup><a href="#note-14" aria-label="Note 14">14</a></sup> Since the room scan already holds its walls, furniture and their sizes, it could be used to model how the room reflects and absorbs sound and feed that into the spatial rendering, so that each voice carries the reverberation of the spot where its figurine stands and a wall or a cabinet can block it, and a model of the listener's own ears would sharpen direction and help with distance.</p>
+
+        <h2 class="animate-section">What a study would measure</h2>
+        <p>This walk shows the system working but says nothing yet about other people, so the next step is a study. I would compare three conditions in the same room, <em>Spatial</em>, <em>Ordinary</em>, and a small loudspeaker at the figurine as a reference for a voice that physically comes from there, with each participant walking freely through a few tasks: finding a figurine, asking it something, carrying it elsewhere and moving on to the other one.</p>
+
+        <p>Questionnaires after each condition would cover how present each character felt, using the Networked Minds social presence questionnaire that Cheng and colleagues used, and whether the voice seemed to come from outside the head and from the figurine itself. Asking participants to point to a voice and judge its distance gives the error in direction and distance. The logs the app already keeps, the same ones behind the figures on this page, give the paths people take, how fast they approach and how directly they face a figurine, how far they turn towards a voice that starts speaking, how long they stay and how many questions they ask. The same logs score the engagement rules by counting greetings nobody wanted, approaches that got no greeting and conversations handed to the wrong figurine, and the conversation itself can be scored by the time to the first word and by whether a figurine's account of what it overheard was right.</p>
+
+        <p>What I most want to learn is whether a voice anchored to an object changes how people approach it, what they ask and how present the character seems, and whether the finding of Cheng and colleagues for a voice without a body holds for a physical object that people walk up to and move. If it does, a pair of earbuds and a phone would be enough to give the things already in a home or a museum a voice of their own without building anything into them.</p>
+
+        <aside class="animate-references" aria-labelledby="references">
+          <h2 id="references">Notes</h2>
+          <ol>
+            <li id="note-1">Apple, <a href="https://www.apple.com/apple-homeview/">HomeView</a>, announced 13 October 2026. It recognises up to six people by face and voice, and its display changes with how close someone is (<a href="https://www.macrumors.com/2026/10/14/homeview-tidbits/">report</a>)</li>
+            <li id="note-2">Hu, Huang, Sivapurapu and Zhang (2025), <a href="https://machinelearning.apple.com/research/elegnt-expressive-functional-movement">ELEGNT: Expressive and Functional Movement Design for Non-Anthropomorphic Robot</a>, DIS 2025. A lamp-like robot from Apple, tested with 21 people</li>
+            <li id="note-3">Cheng, Bloch et al. (2026), <a href="https://arxiv.org/abs/2601.22082">Auditorily Embodied Conversational Agents</a>, CHI 2026. Spatialised voices increased reported co-presence in short conversations with an audio-only agent</li>
+            <li id="note-4">Giusti et al. (2022), <a href="https://arxiv.org/abs/2211.09933"><em>Fields</em>: Toward Socially Intelligent Spatial Computing</a>, Google. Interaction fields sensed by radar for devices in a home, with Potential Interest as the overlap of a person's field and a device's. Studied with 14 participants</li>
+            <li id="note-5">Xu, Gao, Hoffmann and Ahuja (2024), <a href="https://arxiv.org/abs/2504.12492">MobilePoser: Real-Time Full-Body Pose Estimation and 3D Human Translation from IMUs in Mobile Consumer Devices</a>, UIST 2024</li>
+            <li id="note-6">Chen, Wu et al. (2026), <a href="https://arxiv.org/abs/2603.08837">NaviNote: Enabling In-situ Spatial Annotation Authoring to Support Exploration and Navigation for Blind and Low Vision People</a>, CHI 2026</li>
+            <li id="note-7">Tsepapadakis and Gavalas (2023), <a href="https://doi.org/10.1016/j.pmcj.2023.101797">Are you talking to me? An audio augmented reality conversational guide for cultural heritage</a>, Pervasive and Mobile Computing. Exhibot, tested with 16 people at a statue</li>
+            <li id="note-8">Bederson (1995), Audio augmented reality: a prototype automated tour guide, CHI '95 short papers</li>
+            <li id="note-9">Sing London (2014), <a href="https://le.ac.uk/rcmg/research-archive/talking-statues">Talking Statues</a>, with 35 statues in London and Manchester, evaluated by the University of Leicester's Research Centre for Museums and Galleries</li>
+            <li id="note-10">Yang, Frank and Sörös (2019), <a href="https://vs.inf.ethz.ch/publ/papers/yangj-AH2019-HearingIsBelieving.pdf">Hearing Is Believing</a>, Augmented Human 2019. Yang, Wei, Shen and Roy Choudhury (2020), <a href="https://synrg.csl.illinois.edu/papers/ear-ar_mobicom20.pdf">Ear-AR</a>, MobiCom 2020. Wang, Pang and Hui (2025), <a href="https://arxiv.org/abs/2509.02367">Talking Spell</a>, arXiv</li>
+            <li id="note-11">Warnock (1998), <a href="https://www.osti.gov/biblio/653237">Sound pressure level vs. distance from sources in rooms</a>, ASHRAE Transactions 104(1A). In furnished rooms, about 3 dB per doubling of distance</li>
+            <li id="note-12">Meta's Ray-Ban glasses carry a camera, and the <a href="https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/">Ray-Ban Display</a> adds a screen (September 2025). AirPods with cameras are reported by Bloomberg, not announced by Apple (<a href="https://www.gsmarena.com/gurman_apple_airpods_with_builtin_camera_may_arrive_in_late_2027-news-73323.php">report</a>)</li>
+            <li id="note-13">Bohus and Horvitz (2009), <a href="https://aclanthology.org/W09-3933/">Models for Multiparty Engagement in Open-World Dialog</a>, SIGDIAL</li>
+            <li id="note-14">Werner, Klein, Mayenfels and Brandenburg (2016), A summary on acoustic room divergence and its effect on externalization of auditory events, QoMEX. Brimijoin, Boyd and Akeroyd (2013), <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0083068">The contribution of head movement to the externalization and internalization of sounds</a>, PLOS ONE</li>
+          </ol>
+          <p class="animate-credits">Voices by <a href="https://elevenlabs.io">ElevenLabs</a>, on the free plan for this non-commercial project. Answers by Apple's on-device language model. Room modelled in Blender from a phone scan and photographs, and shown with <a href="https://threejs.org">three.js</a></p>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer shell animate-shell">
+      <span>© 2026 Aris Antoniadis</span>
+    </footer>
+  </body>
+</html>

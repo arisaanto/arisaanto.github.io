@@ -1,0 +1,160 @@
+/* Animate the Inanimate: project page and replay player. One accent, the blue of the Fields figures, marks sound and
+   attention (voices, fields, interest); everything else is neutral, and the figurines are told apart by their own
+   pictures. The room and the head sit on the page's own background in both themes. */
+:root{--accent:#3e63dd;--wave:#d4d4d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#7b93ff;--wave:#3f3f46}}
+:root[data-theme="dark"]{--accent:#7b93ff;--wave:#3f3f46}
+
+.animate-document{scroll-behavior:smooth}
+.animate-shell{width:min(100%,54rem)}
+.animate-home-media video{display:block;width:100%;height:auto;background:#fff}
+.animate-reader .article__header{padding-bottom:1.5rem}
+.animate-story{--gap:1.25rem;display:grid;gap:var(--gap);line-height:1.8}   /* the same paragraph spacing as Splatdex */
+.animate-story p,.animate-story figure{margin:0;max-width:none}
+.animate-story figure{min-width:0}
+.animate-story figcaption{margin-top:.55rem;color:var(--muted);font-size:.74rem;line-height:1.65}
+.animate-story figcaption strong{color:var(--ink);font-weight:600}
+.animate-story .animate-section{margin:1.45rem 0 calc(10px - var(--gap));font-size:1.05rem;font-weight:600;letter-spacing:0}
+.evidence{display:block;margin-top:.25em;font-style:italic}
+
+
+.animate-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;width:min(100%,38rem);justify-self:center}
+.animate-window{position:relative;overflow:hidden;background:#fff}
+.animate-window--portrait{aspect-ratio:3/4}
+.animate-story .animate-window img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;border:0;border-radius:0}
+
+.animate-how{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.5rem;align-items:start}
+.animate-how>p{margin-top:-.4em}
+.animate-how__photo{margin:0}.animate-how__photo img{display:block;width:100%;height:auto}
+
+/* Fields-style moments: stills of the 3D room */
+.fields__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.fields__moment{margin:0}
+.fields__moment figcaption{text-align:center;margin-top:.35rem}
+.room3d--still{position:relative;background:#fff;overflow:hidden}
+.room3d--still canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;cursor:default}
+:root[data-theme="dark"] .room3d--still{border-radius:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .room3d--still{border-radius:10px}}
+
+.animate-figure img{display:block;width:100%;height:auto;background:#fff}
+.animate-figure img+img{margin-top:.4rem}
+.animate-figure--narrow{width:min(100%,40rem);justify-self:center}
+.animate-figure{padding:0}
+:root[data-theme="dark"] .animate-figure img{border-radius:2px}
+
+/* The replay */
+.replay{display:grid;gap:.7rem;margin:.2rem 0}
+.replay__note{display:flex;align-items:center;margin:0 0 0 .45rem}
+.replay__stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:.5rem;align-items:start}
+.replay__room,.replay__head{position:relative;background:#fff;overflow:hidden}
+.room3d canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:grab;touch-action:pan-y}
+.room3d[data-view="first"] canvas{cursor:default}
+/* My eyes: the view sits inset as a rounded picture, between the label above and the view switch below */
+.room3d[data-view="first"]:not(.room3d--still){aspect-ratio:4/3}
+.room3d[data-view="first"]:not(.room3d--still) canvas{position:absolute;left:.5rem;top:1.75rem;width:calc(100% - 1rem);height:calc(100% - 3.85rem);aspect-ratio:auto;border-radius:10px}
+.room3d__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s;pointer-events:none}
+.room3d.is-ready .room3d__poster{opacity:0}
+.room3d__pill{position:absolute;left:0;top:0;font:600 .58rem/1 "Open Sans",Arial,sans-serif;color:#52525b;background:rgba(255,255,255,.8);border-radius:999px;padding:.2rem .42rem;box-shadow:0 0 0 1px rgba(24,24,27,.08);pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums;transition:color .2s,box-shadow .2s}
+.room3d__pill b{font-weight:700;color:#18181b}
+.room3d__pill.is-engaged,.room3d__pill.is-engaged b{color:#3e63dd}.room3d__pill.is-engaged{box-shadow:0 0 0 1px rgba(62,99,221,.45)}
+.room3d__views{position:absolute;right:.5rem;bottom:.35rem;display:inline-flex;gap:0}
+.room3d__views button{border:0;background:none;color:#a1a1aa;font:400 .68rem/1 "Open Sans",Arial,sans-serif;letter-spacing:.01em;padding:.25rem .4rem;cursor:pointer}
+.room3d__views button[aria-checked="true"]{color:#18181b;font-weight:700}
+.room3d__arrow{position:absolute;top:50%;width:2.2rem;height:2.2rem;margin-top:-1.1rem;border-radius:50%;background:rgba(62,99,221,.14);pointer-events:none;animation:room3d-pulse 1.2s ease-in-out infinite}
+.room3d__arrow::after{content:"";position:absolute;top:50%;left:50%;width:.6rem;height:.6rem;border:solid #3e63dd;border-width:0 2px 2px 0;transform:translate(-65%,-50%) rotate(-45deg)}
+.room3d__arrow[data-side="left"]{left:.6rem}.room3d__arrow[data-side="left"]::after{transform:translate(-35%,-50%) rotate(135deg)}
+.room3d__arrow[data-side="right"]{right:.6rem}
+@keyframes room3d-pulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.room3d__arrow{animation:none}}
+.replay__head canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.replay__label{position:absolute;left:.75rem;top:.6rem;font:600 .68rem/1 "Open Sans",Arial,sans-serif;letter-spacing:.01em;color:#8e8e93;pointer-events:none}
+:root[data-theme="dark"] .replay__room,:root[data-theme="dark"] .replay__head{border-radius:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .replay__room,:root:not([data-theme="light"]) .replay__head{border-radius:10px}}
+.replay__transcript{min-height:4.4rem;display:flex;flex-direction:column;justify-content:center;gap:.2rem}
+.replay__line{margin:0;font-size:1rem;line-height:1.5;color:var(--ink);display:flex;align-items:center}
+.replay__text{min-width:0}
+.replay__line .who{display:inline-block;margin-right:.55rem;vertical-align:-.3rem}
+.replay__line img.who{flex:none;width:auto;height:2rem;margin:0 .6rem 0 0}
+.replay__line .later{color:var(--muted);opacity:.55}
+.replay__line--past{font-size:.82rem;color:var(--muted)}
+.replay__bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem}
+.replay__play{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.replay__play:hover{background:var(--hover);color:var(--paper)}
+.replay__play svg{width:1.05rem;height:1.05rem;fill:currentColor}
+.replay__play .i-pause{display:none}.replay[data-playing] .replay__play .i-pause{display:block}.replay[data-playing] .replay__play .i-play{display:none}
+.replay__timeline{display:block;width:100%;height:3.2rem;cursor:pointer;touch-action:none}
+.replay__time{font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--muted);min-width:5.6rem;text-align:right}
+.replay__mode{display:inline-flex}
+.replay__mode button{border:0;background:none;color:#a1a1aa;font:400 .8rem/1 "Open Sans",Arial,sans-serif;padding:.25rem .3rem;cursor:pointer}
+.replay__mode button[aria-checked="true"]{color:var(--ink);font-weight:700}
+/* Moments: marks on the waveform, named when pointed at or playing */
+.replay__track{position:relative;padding-top:1.1rem}
+.replay__bar>.replay__play,.replay__bar>.replay__time{margin-top:1.1rem}
+.replay__marks{position:absolute;left:0;right:0;top:0;height:1.1rem}
+.replay__marks button{position:absolute;top:0;width:16px;height:1.1rem;margin-left:-8px;padding:0;border:0;background:none;cursor:pointer}
+.replay__marks button::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent);opacity:.7;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);transition:transform .15s,opacity .15s}
+.replay__marks button:hover::before,.replay__marks button:focus-visible::before{opacity:1;transform:scale(1.35)}
+.replay__marks button.is-current::before{opacity:1}
+.replay__marks span{position:absolute;left:11px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:.1rem .25rem;background:var(--paper);border-radius:3px;font:400 .72rem/1 "Open Sans",Arial,sans-serif;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .15s}
+.replay__marks button.is-late span{left:auto;right:11px}
+.replay__marks button:hover,.replay__marks button:focus-visible{z-index:2}
+.replay[data-playing] .replay__marks button.is-current{z-index:1}
+.replay__marks button:hover span,.replay__marks button:focus-visible span{opacity:1;color:var(--ink)}
+.replay[data-playing] .replay__marks button.is-current span{opacity:1}
+.replay__marks:hover button.is-current:not(:hover) span{opacity:0}
+.replay__caption{color:var(--muted);font-size:.74rem;line-height:1.65}
+.replay__caption strong{color:var(--ink);font-weight:600}
+
+/* Same question, different answers: one grid, so the take line and the question start where the answer starts,
+   with the figure beside the answer as in the live transcript */
+.answers{display:grid;grid-template-columns:2.6rem minmax(0,1fr);row-gap:.7rem}
+.answers__intro{grid-column:1/-1;font-size:.9rem;margin:0}
+.answers__bar{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;margin-left:-.4rem}
+.answers__takes{display:flex;align-items:baseline;font:400 .74rem/1 "Open Sans",Arial,sans-serif;color:#a1a1aa}
+.answers__takes button{border:0;background:none;color:#a1a1aa;font:inherit;padding:.25rem .4rem;cursor:pointer}
+.answers__takes button[aria-selected="true"]{color:var(--ink);font-weight:700}
+.answers__nav{display:flex;align-items:center;min-width:0;font:400 .74rem/1 "Open Sans",Arial,sans-serif}
+.answers__q{border:0;background:none;font:inherit;color:var(--ink);font-weight:700;padding:.25rem .4rem;cursor:pointer;text-align:left;transition:color .15s}
+.answers__q:hover,.answers__q:focus-visible{color:var(--accent)}
+.answers__list{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.answers__list li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:start;font-size:.88rem;line-height:1.7}
+.answers__list img.who{height:2rem;width:auto;margin-top:.1rem}
+.answers__w{animation:answers-in .35s ease-out both}
+.answers__w.is-new{animation:answers-in .5s ease-out both,answers-new var(--fade,6s) ease-in-out both}
+@keyframes answers-in{from{opacity:0}to{opacity:1}}
+@keyframes answers-new{from{color:var(--accent)}to{color:var(--ink)}}
+
+
+.animate-story .animate-status{color:var(--muted);font-size:.84rem;line-height:1.75}
+.animate-references{color:var(--muted);font-size:.75rem;line-height:1.7}
+.animate-references h2{margin:0 0 .6rem;font-size:1rem}
+.animate-references ol{margin:0;padding-left:1.2rem}
+.animate-references li+li{margin-top:.45rem}
+.animate-references li{scroll-margin-top:2rem}
+.animate-story .animate-credits{margin-top:1rem;font-size:.72rem}
+
+@media(max-width:42rem){
+  .animate-story{--gap:1.45rem}
+  .replay__stage{grid-template-columns:1fr}
+  .animate-how{grid-template-columns:1fr;gap:.9rem}.animate-how>p{margin-top:0}
+  .answers,.answers__list li{grid-template-columns:2.2rem minmax(0,1fr)}
+}
+@media (max-width:640px){.fields__row{grid-template-columns:1fr;gap:1rem}.room3d--still canvas{aspect-ratio:4/3}.replay__head canvas{aspect-ratio:4/3}}
+
+/* Dark: the replay's room and head sit on the page, so their labels and switches take the page's inks. The Fields clips stay white. */
+:root[data-theme="dark"] .replay__room,:root[data-theme="dark"] .replay__head{background:var(--paper)}
+:root[data-theme="dark"] .room3d__views button[aria-checked="true"]{color:var(--ink)}
+:root[data-theme="dark"] .room3d__poster{display:none}
+:root[data-theme="dark"] .replay .room3d__pill{color:#a1a1aa;background:rgba(24,24,27,.82);box-shadow:0 0 0 1px rgba(250,250,250,.1)}
+:root[data-theme="dark"] .replay .room3d__pill b{color:#fafafa}
+:root[data-theme="dark"] .replay .room3d__pill.is-engaged,:root[data-theme="dark"] .replay .room3d__pill.is-engaged b{color:var(--accent)}
+:root[data-theme="dark"] .replay .room3d__pill.is-engaged{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .replay__room,:root:not([data-theme="light"]) .replay__head{background:var(--paper)}
+  :root:not([data-theme="light"]) .room3d__views button[aria-checked="true"]{color:var(--ink)}
+  :root:not([data-theme="light"]) .room3d__poster{display:none}
+  :root:not([data-theme="light"]) .replay .room3d__pill{color:#a1a1aa;background:rgba(24,24,27,.82);box-shadow:0 0 0 1px rgba(250,250,250,.1)}
+  :root:not([data-theme="light"]) .replay .room3d__pill b{color:#fafafa}
+  :root:not([data-theme="light"]) .replay .room3d__pill.is-engaged,:root:not([data-theme="light"]) .replay .room3d__pill.is-engaged b{color:var(--accent)}
+  :root:not([data-theme="light"]) .replay .room3d__pill.is-engaged{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent)}
+}

@@ -1,0 +1,282 @@
+[
+ {
+  "question": "What do you think of the Guitarist?",
+  "answers": [
+   {
+    "run": 30,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander what do you think of the guitarist",
+    "text": "That bronze minstrel stirs my patience, though his notes echo the campfires of Asia. I find his rhythm bold, yet it mocks the order I command. His music, though noisy, stirs the spirit of my warriors."
+   },
+   {
+    "run": 30,
+    "who": "guitarist",
+    "comeback": true,
+    "asked": "Alexander what do you think of the guitarist",
+    "text": "Ah, amigo, even a king’s echo needs a tune—your bravado dances louder than the strings I tame."
+   },
+   {
+    "run": 31,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "What do you think of the guitarist",
+    "text": "That bronze man plays with no care for a king. His music mocks the calm of my men, yet I tolerate it, for it stirs the same spirit as the lyres by our fires."
+   },
+   {
+    "run": 31,
+    "who": "guitarist",
+    "comeback": true,
+    "asked": "What do you think of the guitarist",
+    "text": "Vale, amigo—your lyres are noble, but my strings juggle chaos like a bull in a flamenco dream."
+   },
+   {
+    "run": 32,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "What do you think of the guitarist",
+    "text": "That bronze man strums with no pause, like a storm without rest. I find his noise harsh, yet I tolerate it—his music stirs echoes of campfires in Asia."
+   },
+   {
+    "run": 32,
+    "who": "guitarist",
+    "comeback": true,
+    "asked": "What do you think of the guitarist",
+    "text": "Ah, amigo, even a storm needs a pause—mine strums like shadows chasing the flame, not just noise."
+   },
+   {
+    "run": 33,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "What do you think of the guitarist",
+    "text": "That bronze player disturbs the silence of my camp. His music feels too loose for a king. I bear him no grudge, yet his rhythm chafes my discipline."
+   },
+   {
+    "run": 33,
+    "who": "guitarist",
+    "comeback": true,
+    "asked": "What do you think of the guitarist",
+    "text": "Vale, amigo, your tempo's sharper than my tales—but at least I don’t lecture on horses while tuning."
+   }
+  ]
+ },
+ {
+  "question": "Tell me about your teacher.",
+  "answers": [
+   {
+    "run": 29,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Hello Alexander tell me about your teacher",
+    "text": "My teacher, Aristotle, taught me from thirteen at Mieza. He guided me in philosophy, medicine, poetry—Homer's Iliad stirred my thoughts. From there, I ruled Macedon, and my army marched into Asia. We conquered the Persians and Egypt, reaching the Indus. Yet I knew return was wise."
+   },
+   {
+    "run": 30,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander tell me about your teacher",
+    "text": "From my youth, the philosopher Aristotle shaped my thought. At Mieza, I learned of Homer’s Iliad, of medicine, and of states. My teacher taught me the weight of purpose, and the art of leadership. These lessons prepared me for the lands beyond."
+   },
+   {
+    "run": 31,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander tell me about your teacher",
+    "text": "I sit by the fire, watching my men. At thirteen, Aristotle taught me from Mieza, where wisdom shaped my thoughts. We studied poetry, and I cherished Homer’s Iliad. From medicine to politics, his lessons stood firm. My rule in Macedon grew from that foundation."
+   },
+   {
+    "run": 32,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander tell me about your teacher",
+    "text": "From my youth, I learned from Aristotle, who guided me in philosophy, medicine, poetry—Homer’s Iliad stirred my spirit. At thirteen, I studied in Mieza, where reason shaped my rule. My teacher taught me the art of leadership, and his words guided my march into Asia. In truth, I recall no exact tale, only the weight of ambition and the call of distant lands."
+   },
+   {
+    "run": 33,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander tell me about your teacher",
+    "text": "From the scrolls and my youth, I recall my teacher, Aristotle. At thirteen, I learned from him in Mieza, where wisdom and war met. He taught me philosophy, the art of healing, and the power of poetry—especially the tales of Iliad. My thoughts on leadership grew sharp beneath his guidance. These lessons shaped my rule across Asia."
+   }
+  ]
+ },
+ {
+  "question": "Guitarist, what do you think of Alexander?",
+  "answers": [
+   {
+    "run": 30,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist what do you think of the of Alexander",
+    "text": "His chatter about horses and words wears thin like a cracked chord, but there’s something bold in how he claims dominion. I admire the weight of his lessons, though I’d rather trade them for the roar of flamenco. Vale, maybe he’ll one day strum with passion."
+   },
+   {
+    "run": 30,
+    "who": "alexander",
+    "comeback": true,
+    "asked": "Guitarist what do you think of the of Alexander",
+    "text": "Your words stir my resolve, like a melody unmet—a king must still shape lands, not chords."
+   },
+   {
+    "run": 31,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist what do you think of Alexander",
+    "text": "That old king’s words cut like sharp strings, but I like the way he thinks—still, he never laughs at my riffs. Vale, his pride is solid, but so is my rhythm; he’s a bit like the silence I crave—deep, unyielding."
+   },
+   {
+    "run": 31,
+    "who": "alexander",
+    "comeback": true,
+    "asked": "Guitarist what do you think of Alexander",
+    "text": "Your sharpness matches the quiver of my sword—tell the silence I crave to step back, old friend."
+   },
+   {
+    "run": 33,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist what do you think of Alexander",
+    "text": "The old king sits tight, and his chatter about horses and scrolls never tires. I admire how he holds his ground, though his tales feel a bit heavy for a tune. Vale."
+   },
+   {
+    "run": 33,
+    "who": "alexander",
+    "comeback": true,
+    "asked": "Guitarist what do you think of Alexander",
+    "text": "Your melody mocks me, yet I command the plains with sharper words than any tune."
+   }
+  ]
+ },
+ {
+  "question": "Both of you, what is courage?",
+  "answers": [
+   {
+    "run": 30,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Both of you what is courage",
+    "text": "My days in Asia taught me that strength demands order, not noise. The lessons of the wise Aristotle shaped my rule, and I carry the truth of my conquests. Such matters are not merely for the mind—they are for the soul."
+   },
+   {
+    "run": 30,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Both of you what is courage",
+    "text": "I grew up in a white-walled town near Jerez, where my first chords came from a cracked guitar. Playing late into the night, I learned that courage is not in silence but in the strings that refuse to bend. Olé, every wrong note is a chance to carve something real."
+   },
+   {
+    "run": 31,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Both of you what is courage",
+    "text": "I command silence in the camps, for strength lies in stillness. The heart of a leader must endure storms, not chase shadows. My men learn patience from the earth."
+   },
+   {
+    "run": 31,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Both of you what is courage",
+    "text": "Strings hum when the heart dares, and silence is the loom for bold moves. I learned that a chord misplaced can roar louder than a perfect note, and the night wraps itself in truth. Vale, the guitar bends with every stumble."
+   },
+   {
+    "run": 33,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Both of you what is courage",
+    "text": "The clash of steel and thought demands clarity. I ponder whether the calm of a river might temper the storm of ambition. My gaze turns to the horizon, where purpose is forged."
+   },
+   {
+    "run": 33,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Both of you what is courage",
+    "text": "Strings stretch like rivers when the truth dares to stumble. I believe no pause should be silent, and the heart finds rhythm in quiet rebellion. Vale."
+   }
+  ]
+ },
+ {
+  "question": "Guitarist, tell me about yourself.",
+  "answers": [
+   {
+    "run": 30,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Now Guitarist tell me about yourself",
+    "text": "I was the youngest of five in a white-walled town near Jerez, where my first chords came from a cracked guitar. At nineteen, I left for Seville, playing for tourists and later in tablaos that pulsed like the sea. I was nearly broke more than once, but I never minded—every note was a gamble, like life. A mistake played with feeling becomes style, and that’s what I chased. Now, olé, the sound of my strings still hums the spirit of Andalusia."
+   },
+   {
+    "run": 31,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist tell me about yourself",
+    "text": "I grew up near Jerez, the youngest of five, where my uncle taught me chords on a guitar with a cracked top. At nineteen, I left for Seville, playing for tourists and later in tablaos, always chasing the night. Nearly broke more than once, I learned mistakes become style when played with heart. Olé, the sea and Lola, my old dog, keep me grounded. I never mind the silence—it’s just the quiet before a tune."
+   },
+   {
+    "run": 32,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist tell me about yourself",
+    "text": "I grew up near Jerez, the youngest of five, where my uncle taught me chords on a guitar with a cracked top. At nineteen, I left for Seville, playing for tourists and later in tablaos, always chasing the next beat. I was nearly broke more than once, but I never minded much—music was my compass. A mistake played with conviction becomes style, and I believe nobody should eat alone. Vale, I’ll keep strumming, because silence scares me and I fear getting old without one more great song."
+   },
+   {
+    "run": 33,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist tell me about yourself",
+    "text": "I learned my first chords on a guitar with a cracked top, taught by my uncle in a white-walled town near Jerez. At nineteen, I left for Seville, playing for tourists and later in late-night tablaos from Lisbon to Buenos Aires. I was nearly broke more than once, but I never minded much—music, friendship, and generosity kept me going. A mistake played with conviction becomes style, and the sea, long dinners, and Lola remind me life is a melody worth strumming. Vale, I’ll keep weaving notes until the silence feels alive again."
+   }
+  ]
+ },
+ {
+  "question": "Alexander, did you hear his song?",
+  "answers": [
+   {
+    "run": 31,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander did you hear his song",
+    "text": "The lyres of Asia sang louder than this noise. I judge the man by his skill, not his heart. My men know silence, and silence is strength."
+   },
+   {
+    "run": 32,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander did you hear his song",
+    "text": "The man speaks of chords and a cracked top, of leaving for Seville. He speaks of tourists and tablaos, where silence is rare. His music stirs the past, though I find it uneven beside the steady rhythm of my campaigns."
+   },
+   {
+    "run": 33,
+    "who": "alexander",
+    "comeback": false,
+    "asked": "Alexander did you hear his song",
+    "text": "The bronze player spoke of a guitar with a cracked top and towns near Jerez. He said he played for tourists and friends. His tune stirs the stillness, much like the noise of my own guards."
+   }
+  ]
+ },
+ {
+  "question": "Guitarist, did you hear what Alexander was saying?",
+  "answers": [
+   {
+    "run": 32,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist did you hear what Alexander was saying",
+    "text": "Sitting here, I hear about chords and cracked tops, and tourists in Seville. Olé, it's not the steady beat I chase—it's the restless pulse of tablaos. I’ll keep weaving my own rhythm, because silence still feels like a missing string."
+   },
+   {
+    "run": 32,
+    "who": "alexander",
+    "comeback": true,
+    "asked": "Guitarist did you hear what Alexander was saying",
+    "text": "Your melodies may rest on borrowed strings, but my campaigns march on purpose, not noise."
+   },
+   {
+    "run": 33,
+    "who": "guitarist",
+    "comeback": false,
+    "asked": "Guitarist did you hear what Alexander was saying",
+    "text": "A bronze voice hums from the shadows, and the name Aristotle drifts through the air. He spoke of wisdom, war, and the Iliad—old tales that shape steel. I nod slowly, knowing no lesson stands still, and the clock ticks like a drum in the distance. Vale."
+   }
+  ]
+ }
+]
