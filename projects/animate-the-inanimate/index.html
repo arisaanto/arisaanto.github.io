@@ -11,11 +11,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@500;600;700&amp;family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
     <script src="/assets/js/theme.js"></script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261104-9">
-    <link rel="stylesheet" href="/assets/css/animate.css?v=20261208-55">
-    <script src="/assets/js/animate-replay.js?v=20261208-55" defer></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261219-1">
+    <link rel="stylesheet" href="/projects/animate-the-inanimate/animate.css?v=20261208-55">
+    <script src="/projects/animate-the-inanimate/replay.js?v=20261208-55" defer></script>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-    <script type="module" src="/assets/js/animate-room3d.js?v=20261208-55"></script>
+    <script type="module" src="/projects/animate-the-inanimate/room3d.js?v=20261208-55"></script>
   </head>
   <body class="book-page">
     <a class="skip-link" href="#article">Skip to article</a>
@@ -47,11 +47,11 @@
 
         <div class="animate-pair">
           <figure>
-            <div class="animate-window animate-window--portrait"><img src="/assets/images/animate-the-inanimate/alexander-on-the-cabinet.jpg" width="900" height="1200" alt="A small pewter figurine of Alexander the Great on an orange cabinet" loading="lazy"></div>
+            <div class="animate-window animate-window--portrait"><img src="/projects/animate-the-inanimate/images/alexander-on-the-cabinet.jpg" width="900" height="1200" alt="A small pewter figurine of Alexander the Great on an orange cabinet" loading="lazy"></div>
             <figcaption>Alexander the Great, pewter</figcaption>
           </figure>
           <figure>
-            <div class="animate-window animate-window--portrait"><img src="/assets/images/animate-the-inanimate/guitarist-on-the-side-table.jpg" width="900" height="1200" alt="A thin bronze figurine of a guitarist on a glass side table" loading="lazy"></div>
+            <div class="animate-window animate-window--portrait"><img src="/projects/animate-the-inanimate/images/guitarist-on-the-side-table.jpg" width="900" height="1200" alt="A thin bronze figurine of a guitarist on a glass side table" loading="lazy"></div>
             <figcaption>The Guitarist, bronze</figcaption>
           </figure>
         </div>
@@ -67,7 +67,7 @@
         <h2 class="animate-section">How it works</h2>
         <div class="animate-how">
           <figure class="animate-how__photo">
-            <img src="/assets/images/animate-the-inanimate/phone-at-the-belt.jpg" width="1000" height="667" alt="Aris wearing AirPods, with a phone clipped at the belt, camera facing out" loading="lazy">
+            <img src="/projects/animate-the-inanimate/images/phone-at-the-belt.jpg" width="1000" height="667" alt="Aris wearing AirPods, with a phone clipped at the belt, camera facing out" loading="lazy">
           </figure>
           <p>I wear AirPods and clip the phone at my belt with its camera facing out. To place a figurine, I point the phone at it and tap its head on the screen, and the depth sensor gives the point its voice comes from. A tap rarely lands exactly on the head, so each voice sits close to its figurine rather than precisely in it, which I accepted as close enough. While I do this, the phone saves a map of what its camera has seen together with the two points, and in later sessions it recognises the room from that map and restores both figurines.</p>
         </div>
@@ -83,15 +83,15 @@
         <h2 class="animate-section">One walk, replayed</h2>
         <p>The replay below is the final take, six and a half minutes long, which followed a sequence of moments I had planned and tried out in earlier runs, with me as the only listener. The left panel shows the room rebuilt from the scan with my walk as the phone logged it, which you can drag to turn or watch through my eyes, along with the fields described in the next section as blue areas on the floor and each figurine's interest in me as a number. The right panel shows the same moment around my head, with where each voice was and which ear it reached first. With headphones on, <em>Spatial</em> plays what I heard and <em>Ordinary</em> plays the same voices without spatial audio.</p>
 
-        <section class="replay" data-replay data-src="/assets/data/animate-the-inanimate/final-take.json" aria-label="Replay of the final take">
+        <section class="replay" data-replay data-src="/projects/animate-the-inanimate/data/final-take.json" aria-label="Replay of the final take">
           <div class="replay__note"><div class="replay__mode" role="radiogroup" aria-label="Audio">
               <button type="button" role="radio" aria-checked="true" data-mode="spatial">Spatial</button>
               <button type="button" role="radio" aria-checked="false" data-mode="ordinary">Ordinary</button>
             </div>
           </div>
           <div class="replay__stage">
-            <div class="replay__room room3d" data-room3d data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
-              <img class="room3d__poster" src="/assets/images/animate-the-inanimate/room-poster.jpg" width="960" height="720" alt="" aria-hidden="true">
+            <div class="replay__room room3d" data-room3d data-models="/projects/animate-the-inanimate/models/" data-src="/projects/animate-the-inanimate/data/room.json">
+              <img class="room3d__poster" src="/projects/animate-the-inanimate/images/room-poster.jpg" width="960" height="720" alt="" aria-hidden="true">
               <canvas aria-label="The room in 3D with my walk, my head direction, each figurine's field and interest, and rings from whoever is speaking. Drag to turn the view, scroll to zoom"></canvas>
               <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
               <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
@@ -126,8 +126,8 @@
             </div>
             <span class="replay__time">0:00</span>
           </div>
-          <audio preload="none" data-mode="spatial"><source src="/assets/audio/animate-the-inanimate/final-take-spatial.m4a" type="audio/mp4"></audio>
-          <audio preload="none" data-mode="ordinary"><source src="/assets/audio/animate-the-inanimate/final-take-ordinary.m4a" type="audio/mp4"></audio>
+          <audio preload="none" data-mode="spatial"><source src="/projects/animate-the-inanimate/audio/final-take-spatial.m4a" type="audio/mp4"></audio>
+          <audio preload="none" data-mode="ordinary"><source src="/projects/animate-the-inanimate/audio/final-take-ordinary.m4a" type="audio/mp4"></audio>
           <p class="replay__caption"><strong>Measured on the phone:</strong> my position and head direction, the words (mine as the speech recogniser heard them), and the sound sent to each ear. <strong>Computed from them:</strong> each figurine's interest. <strong>Drawn by hand:</strong> the room, from the scan and photographs, and the moment a carried figurine was picked up</p>
         </section>
 
@@ -137,7 +137,7 @@
         <figure class="animate-figure fields">
           <div class="fields__row">
             <figure class="fields__moment">
-              <div class="room3d room3d--still" data-room3d data-clip="10,13.8" data-look="fields" data-focus="alexander" data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
+              <div class="room3d room3d--still" data-room3d data-clip="10,13.8" data-look="fields" data-focus="alexander" data-models="/projects/animate-the-inanimate/models/" data-src="/projects/animate-the-inanimate/data/room.json">
                 <canvas aria-label="Walking past Alexander while looking away: our fields overlap and his interest rises to 0.3, but he lets me pass"></canvas>
                 <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
                 <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
@@ -145,7 +145,7 @@
               <figcaption>Walking past, looking away</figcaption>
             </figure>
             <figure class="fields__moment">
-              <div class="room3d room3d--still" data-room3d data-clip="26.4,31.4" data-look="fields" data-focus="alexander" data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
+              <div class="room3d room3d--still" data-room3d data-clip="26.4,31.4" data-look="fields" data-focus="alexander" data-models="/projects/animate-the-inanimate/models/" data-src="/projects/animate-the-inanimate/data/room.json">
                 <canvas aria-label="Walking up to Alexander while facing him: his interest rises to 0.94 and he greets me"></canvas>
                 <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
                 <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
@@ -153,7 +153,7 @@
               <figcaption>Walking up, facing him</figcaption>
             </figure>
             <figure class="fields__moment">
-              <div class="room3d room3d--still" data-room3d data-clip="104,110" data-look="fields" data-focus="guitarist" data-az="-120" data-el="45" data-models="/assets/models/animate-the-inanimate/" data-src="/assets/data/animate-the-inanimate/room.json">
+              <div class="room3d room3d--still" data-room3d data-clip="104,110" data-look="fields" data-focus="guitarist" data-az="-120" data-el="45" data-models="/projects/animate-the-inanimate/models/" data-src="/projects/animate-the-inanimate/data/room.json">
                 <canvas aria-label="Walking quickly to the Guitarist while facing him: my field stretches ahead, his interest rises and he greets me"></canvas>
                 <span class="room3d__pill" data-pill="alexander" hidden>interest <b>0.00</b></span>
                 <span class="room3d__pill" data-pill="guitarist" hidden>interest <b>0.00</b></span>
@@ -172,14 +172,14 @@
         <p>When a figurine started speaking off to one side, my head had turned towards it by about 10° two seconds into the line, against almost no turn at random moments.</p>
 
         <figure class="animate-figure animate-figure--narrow">
-          <img src="/assets/images/animate-the-inanimate/turning.png" width="2112" height="884" alt="Line chart: median degrees turned towards a voice, rising to about 10 degrees two seconds after a figurine starts speaking, against nearly zero at random moments" loading="lazy">
+          <img src="/projects/animate-the-inanimate/images/turning.png" width="2112" height="884" alt="Line chart: median degrees turned towards a voice, rising to about 10 degrees two seconds after a figurine starts speaking, against nearly zero at random moments" loading="lazy">
           <figcaption><strong>Turning towards a voice.</strong> Median over 188 lines in 31 takes, against random moments in the same takes <span class="evidence">Computed from the phone's logs, one listener</span></figcaption>
         </figure>
 
         <h2 class="animate-section">Conversation</h2>
         <p>Greetings and other fixed lines start within about a second, and across the 17 answers in the take, the first word came 0.6 seconds after I stopped speaking at the median and 9.1 seconds at the longest, when ElevenLabs was slow. When I carry a figurine somewhere else, I say so as I set it down, and its voice moves with it. Each figurine keeps track of what it has said, so if I cut an answer short by talking over it or walking to the other figurine, saying “continue” picks it up at the sentence where it stopped. It also remembers what was said near it, so the Guitarist can be asked what Alexander was talking about, and a figurine that overhears a remark about itself may answer back.</p>
 
-        <div class="answers" data-answers data-src="/assets/data/animate-the-inanimate/same-question.json">
+        <div class="answers" data-answers data-src="/projects/animate-the-inanimate/data/same-question.json">
           <p class="answers__intro">The same questions in different takes:</p>
           <div class="answers__questions" role="tablist" aria-label="Questions"></div>
           <ol class="answers__list"></ol>
@@ -210,22 +210,22 @@
         <aside class="animate-references" aria-labelledby="references">
           <h2 id="references">Notes</h2>
           <ol>
-            <li id="note-1">Apple, <a href="https://www.apple.com/apple-homeview/">HomeView</a>, announced 13 October 2026. It recognises up to six people by face and voice, and its display changes with how close someone is (<a href="https://www.macrumors.com/2026/10/14/homeview-tidbits/">report</a>)</li>
-            <li id="note-2">Hu, Huang, Sivapurapu and Zhang (2025), <a href="https://machinelearning.apple.com/research/elegnt-expressive-functional-movement">ELEGNT: Expressive and Functional Movement Design for Non-Anthropomorphic Robot</a>, DIS 2025. A lamp-like robot from Apple, tested with 21 people</li>
-            <li id="note-3">Cheng, Bloch et al. (2026), <a href="https://arxiv.org/abs/2601.22082">Auditorily Embodied Conversational Agents</a>, CHI 2026. Spatialised voices increased reported co-presence in short conversations with an audio-only agent</li>
-            <li id="note-4">Giusti et al. (2022), <a href="https://arxiv.org/abs/2211.09933"><em>Fields</em>: Toward Socially Intelligent Spatial Computing</a>, Google. Interaction fields sensed by radar for devices in a home, with Potential Interest as the overlap of a person's field and a device's. Studied with 14 participants</li>
-            <li id="note-5">Xu, Gao, Hoffmann and Ahuja (2024), <a href="https://arxiv.org/abs/2504.12492">MobilePoser: Real-Time Full-Body Pose Estimation and 3D Human Translation from IMUs in Mobile Consumer Devices</a>, UIST 2024</li>
-            <li id="note-6">Chen, Wu et al. (2026), <a href="https://arxiv.org/abs/2603.08837">NaviNote: Enabling In-situ Spatial Annotation Authoring to Support Exploration and Navigation for Blind and Low Vision People</a>, CHI 2026</li>
-            <li id="note-7">Tsepapadakis and Gavalas (2023), <a href="https://doi.org/10.1016/j.pmcj.2023.101797">Are you talking to me? An audio augmented reality conversational guide for cultural heritage</a>, Pervasive and Mobile Computing. Exhibot, tested with 16 people at a statue</li>
+            <li id="note-1">Apple, <a href="https://www.apple.com/apple-homeview/" target="_blank" rel="noopener">HomeView</a>, announced 13 October 2026. It recognises up to six people by face and voice, and its display changes with how close someone is (<a href="https://www.macrumors.com/2026/10/14/homeview-tidbits/" target="_blank" rel="noopener">report</a>)</li>
+            <li id="note-2">Hu, Huang, Sivapurapu and Zhang (2025), <a href="https://machinelearning.apple.com/research/elegnt-expressive-functional-movement" target="_blank" rel="noopener">ELEGNT: Expressive and Functional Movement Design for Non-Anthropomorphic Robot</a>, DIS 2025. A lamp-like robot from Apple, tested with 21 people</li>
+            <li id="note-3">Cheng, Bloch et al. (2026), <a href="https://arxiv.org/abs/2601.22082" target="_blank" rel="noopener">Auditorily Embodied Conversational Agents</a>, CHI 2026. Spatialised voices increased reported co-presence in short conversations with an audio-only agent</li>
+            <li id="note-4">Giusti et al. (2022), <a href="https://arxiv.org/abs/2211.09933" target="_blank" rel="noopener"><em>Fields</em>: Toward Socially Intelligent Spatial Computing</a>, Google. Interaction fields sensed by radar for devices in a home, with Potential Interest as the overlap of a person's field and a device's. Studied with 14 participants</li>
+            <li id="note-5">Xu, Gao, Hoffmann and Ahuja (2024), <a href="https://arxiv.org/abs/2504.12492" target="_blank" rel="noopener">MobilePoser: Real-Time Full-Body Pose Estimation and 3D Human Translation from IMUs in Mobile Consumer Devices</a>, UIST 2024</li>
+            <li id="note-6">Chen, Wu et al. (2026), <a href="https://arxiv.org/abs/2603.08837" target="_blank" rel="noopener">NaviNote: Enabling In-situ Spatial Annotation Authoring to Support Exploration and Navigation for Blind and Low Vision People</a>, CHI 2026</li>
+            <li id="note-7">Tsepapadakis and Gavalas (2023), <a href="https://doi.org/10.1016/j.pmcj.2023.101797" target="_blank" rel="noopener">Are you talking to me? An audio augmented reality conversational guide for cultural heritage</a>, Pervasive and Mobile Computing. Exhibot, tested with 16 people at a statue</li>
             <li id="note-8">Bederson (1995), Audio augmented reality: a prototype automated tour guide, CHI '95 short papers</li>
-            <li id="note-9">Sing London (2014), <a href="https://le.ac.uk/rcmg/research-archive/talking-statues">Talking Statues</a>, with 35 statues in London and Manchester, evaluated by the University of Leicester's Research Centre for Museums and Galleries</li>
-            <li id="note-10">Yang, Frank and Sörös (2019), <a href="https://vs.inf.ethz.ch/publ/papers/yangj-AH2019-HearingIsBelieving.pdf">Hearing Is Believing</a>, Augmented Human 2019. Yang, Wei, Shen and Roy Choudhury (2020), <a href="https://synrg.csl.illinois.edu/papers/ear-ar_mobicom20.pdf">Ear-AR</a>, MobiCom 2020. Wang, Pang and Hui (2025), <a href="https://arxiv.org/abs/2509.02367">Talking Spell</a>, arXiv</li>
-            <li id="note-11">Warnock (1998), <a href="https://www.osti.gov/biblio/653237">Sound pressure level vs. distance from sources in rooms</a>, ASHRAE Transactions 104(1A). In furnished rooms, about 3 dB per doubling of distance</li>
-            <li id="note-12">Meta's Ray-Ban glasses carry a camera, and the <a href="https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/">Ray-Ban Display</a> adds a screen (September 2025). AirPods with cameras are reported by Bloomberg, not announced by Apple (<a href="https://www.gsmarena.com/gurman_apple_airpods_with_builtin_camera_may_arrive_in_late_2027-news-73323.php">report</a>)</li>
-            <li id="note-13">Bohus and Horvitz (2009), <a href="https://aclanthology.org/W09-3933/">Models for Multiparty Engagement in Open-World Dialog</a>, SIGDIAL</li>
-            <li id="note-14">Werner, Klein, Mayenfels and Brandenburg (2016), A summary on acoustic room divergence and its effect on externalization of auditory events, QoMEX. Brimijoin, Boyd and Akeroyd (2013), <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0083068">The contribution of head movement to the externalization and internalization of sounds</a>, PLOS ONE</li>
+            <li id="note-9">Sing London (2014), <a href="https://le.ac.uk/rcmg/research-archive/talking-statues" target="_blank" rel="noopener">Talking Statues</a>, with 35 statues in London and Manchester, evaluated by the University of Leicester's Research Centre for Museums and Galleries</li>
+            <li id="note-10">Yang, Frank and Sörös (2019), <a href="https://vs.inf.ethz.ch/publ/papers/yangj-AH2019-HearingIsBelieving.pdf" target="_blank" rel="noopener">Hearing Is Believing</a>, Augmented Human 2019. Yang, Wei, Shen and Roy Choudhury (2020), <a href="https://synrg.csl.illinois.edu/papers/ear-ar_mobicom20.pdf" target="_blank" rel="noopener">Ear-AR</a>, MobiCom 2020. Wang, Pang and Hui (2025), <a href="https://arxiv.org/abs/2509.02367" target="_blank" rel="noopener">Talking Spell</a>, arXiv</li>
+            <li id="note-11">Warnock (1998), <a href="https://www.osti.gov/biblio/653237" target="_blank" rel="noopener">Sound pressure level vs. distance from sources in rooms</a>, ASHRAE Transactions 104(1A). In furnished rooms, about 3 dB per doubling of distance</li>
+            <li id="note-12">Meta's Ray-Ban glasses carry a camera, and the <a href="https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/" target="_blank" rel="noopener">Ray-Ban Display</a> adds a screen (September 2025). AirPods with cameras are reported by Bloomberg, not announced by Apple (<a href="https://www.gsmarena.com/gurman_apple_airpods_with_builtin_camera_may_arrive_in_late_2027-news-73323.php" target="_blank" rel="noopener">report</a>)</li>
+            <li id="note-13">Bohus and Horvitz (2009), <a href="https://aclanthology.org/W09-3933/" target="_blank" rel="noopener">Models for Multiparty Engagement in Open-World Dialog</a>, SIGDIAL</li>
+            <li id="note-14">Werner, Klein, Mayenfels and Brandenburg (2016), A summary on acoustic room divergence and its effect on externalization of auditory events, QoMEX. Brimijoin, Boyd and Akeroyd (2013), <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0083068" target="_blank" rel="noopener">The contribution of head movement to the externalization and internalization of sounds</a>, PLOS ONE</li>
           </ol>
-          <p class="animate-credits">Voices by <a href="https://elevenlabs.io">ElevenLabs</a>, on the free plan for this non-commercial project. Answers by Apple's on-device language model. Room modelled in Blender from a phone scan and photographs, and shown with <a href="https://threejs.org">three.js</a></p>
+          <p class="animate-credits">Voices by <a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a>, on the free plan for this non-commercial project. Answers by Apple's on-device language model. Room modelled in Blender from a phone scan and photographs, and shown with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a></p>
         </aside>
       </div>
     </main>

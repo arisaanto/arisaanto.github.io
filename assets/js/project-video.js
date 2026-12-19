@@ -3,10 +3,14 @@ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const manuallyPaused = new WeakSet();
 const visible = new WeakSet();
 
+// A video inside a link (the home page thumbnails) opens its project, so it has no controls and no click to pause.
+const isLink = video => Boolean(video.closest('a'));
+
 function play(video) {
-  video.play().catch(() => { video.controls = true; });
+  video.play().catch(() => { if (!isLink(video)) video.controls = true; });
 }
 for (const video of videos) {
+  if (isLink(video)) continue;
   const toggle = () => {
     if (video.controls) return;
     if (video.paused) { manuallyPaused.delete(video); play(video); }
@@ -20,7 +24,7 @@ for (const video of videos) {
 }
 motion.addEventListener('change', () => {
   for (const video of videos) {
-    video.controls = motion.matches;
+    video.controls = motion.matches && !isLink(video);
     if (motion.matches) video.pause();
     else if (visible.has(video) && !manuallyPaused.has(video)) play(video);
   }
@@ -32,8 +36,10 @@ if ('IntersectionObserver' in window) {
       if (entry.isIntersecting && entry.intersectionRatio >= .2) {
         visible.add(video);
         if (motion.matches) continue;
-        video.controls = false; video.tabIndex = 0;
-        video.title = 'Click or press Space to play or pause';
+        if (!isLink(video)) {
+          video.controls = false; video.tabIndex = 0;
+          video.title = 'Click or press Space to play or pause';
+        }
         if (!manuallyPaused.has(video)) play(video);
       } else { visible.delete(video); video.pause(); }
     }

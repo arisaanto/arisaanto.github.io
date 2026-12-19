@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const demo = path.join(root, 'splatdex');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const demo = path.join(root, 'projects/splatdex/app');
 const main = fs.readFileSync(path.join(demo, 'main.js'), 'utf8');
 const html = fs.readFileSync(path.join(demo, 'index.html'), 'utf8');
 const icons = fs.readFileSync(path.join(root, 'assets/icons.svg'), 'utf8');
@@ -31,7 +31,7 @@ for (const item of items) {
   assert(fs.statSync(model).size < 100 * 1024 * 1024, `${item.name}: exceeds GitHub's per-file limit`);
   assert(fs.existsSync(path.join(demo, `thumbs/${item.file}.png`)), `${item.name}: missing thumbnail`);
 }
-for (const relative of ['index.html', 'projects/splatdex/index.html', 'splatdex/index.html']) {
+for (const relative of ['index.html', 'projects/splatdex/index.html', 'projects/splatdex/app/index.html']) {
   const source = fs.readFileSync(path.join(root, relative), 'utf8');
   for (const [, url] of source.matchAll(/(?:src|poster|href)="([^"#]+)"/g)) {
     if (/^(?:https?:|mailto:|#)/.test(url)) continue;

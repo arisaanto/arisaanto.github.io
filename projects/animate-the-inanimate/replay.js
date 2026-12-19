@@ -1,6 +1,6 @@
 // Animate the Inanimate: the replay player and the "same question" answers.
 // The replay keeps two recordings of the same take running together (what the AirPods played, and the same voices
-// without spatial processing) and shows one of them; the 3D room (animate-room3d.js) follows its clock. The right panel draws
+// without spatial processing) and shows one of them; the 3D room (room3d.js) follows its clock. The right panel draws
 // the take from inside the listener's head: nose up, each figurine at the direction and distance the phone logged,
 // and each ear lit by the level it actually received in the recording.
 (() => {
@@ -9,7 +9,7 @@
   const fmt = t => { t = Math.max(0, t); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
   const NAMES = { alexander: 'Alexander', guitarist: 'The Guitarist', aris: 'Me' };
   // Who speaks, in the transcript: each speaker's model from the room scene standing beside the line (me from the belt up).
-  const WHO = id => `<img class="who" src="/assets/images/animate-the-inanimate/figure-${id}.webp" alt="${NAMES[id]}" height="28">`;
+  const WHO = id => `<img class="who" src="/projects/animate-the-inanimate/images/figure-${id}.webp" alt="${NAMES[id]}" height="28">`;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function bisect(rows, t) {
@@ -111,14 +111,14 @@
     const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
     const AVATAR = {};
     for (const id of ['alexander', 'guitarist']) {
-      const im = new Image(); im.src = `/assets/images/animate-the-inanimate/avatar-${id}.jpg`;
+      const im = new Image(); im.src = `/projects/animate-the-inanimate/images/avatar-${id}.jpg`;
       im.onload = () => { if (!playing) drawHead(now()); }; AVATAR[id] = im;
     }
     // Each figurine as a small 3D model (the room scene's, made from photos of the real ones): 32 frames of one
     // turn side by side (iPhone/Tools/blender_figurine_spin.py). It turns while it speaks; the photo is the fallback.
     const SPIN = {}, SPIN_N = 32;
     for (const id of ['alexander', 'guitarist']) {
-      const im = new Image(); im.src = `/assets/images/animate-the-inanimate/spin-${id}.webp`;
+      const im = new Image(); im.src = `/projects/animate-the-inanimate/images/spin-${id}.webp`;
       im.onload = () => { if (!playing) drawHead(now()); }; SPIN[id] = im;
     }
     const spinFrame = {};
@@ -339,7 +339,7 @@
       if (data) draw(t);
     }
 
-    // For the 3D room (animate-room3d.js), which follows this clock.
+    // For the 3D room (room3d.js), which follows this clock.
     root.replay = {
       now, speakingAt: t => (data ? speakingAt(t) : new Set()), level: t => (data ? level(t) : [0, 0]),
       get mode() { return mode; }, get playing() { return playing; }

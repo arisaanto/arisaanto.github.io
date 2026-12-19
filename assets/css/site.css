@@ -106,10 +106,6 @@ a {
   padding-inline: var(--gutter);
 }
 
-.shell--article {
-  width: min(100%, var(--measure));
-}
-
 .home-nav,
 .photo-nav,
 .article-nav {
@@ -149,15 +145,6 @@ a {
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1;
-}
-
-.profile__role {
-  margin: 1.1rem 0 0;
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.5;
 }
 
 .profile__portrait {
@@ -253,11 +240,6 @@ a {
   stroke-width: 1.8;
 }
 
-.icon--fill {
-  fill: currentColor;
-  stroke: none;
-}
-
 .theme-icon--sun {
   display: none;
 }
@@ -321,10 +303,6 @@ a {
   justify-content: space-between;
 }
 
-.entry-heading__main {
-  min-width: 0;
-}
-
 .entry-heading h3,
 .booklet__copy h3 {
   font-weight: 600;
@@ -357,8 +335,7 @@ a {
   font-weight: 600;
 }
 
-.entry-authors a,
-.article__authors a {
+.entry-authors a {
   text-decoration-color: var(--line);
   text-underline-offset: 0.15em;
 }
@@ -516,29 +493,12 @@ a {
   line-height: 1.06;
 }
 
-.article__header--research h1 {
-  max-width: 20ch;
-  font-size: clamp(2rem, 6.5vw, 3rem);
-}
-
 .article__lede {
   max-width: 36rem;
   margin: 1.25rem 0 0;
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.65;
-}
-
-.article__authors {
-  margin: 1.25rem 0 0;
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.55;
-}
-
-.article__authors + .article__lede {
-  margin-top: 0.85rem;
 }
 
 .article__meta {
@@ -549,22 +509,6 @@ a {
 
 .article-actions {
   margin-top: 1.25rem;
-}
-
-.article__cover {
-  margin: 0 0 3.25rem;
-}
-
-.article__cover img {
-  width: 100%;
-  height: auto;
-}
-
-.article__cover figcaption {
-  margin-top: 0.55rem;
-  color: var(--quiet);
-  font-size: 0.75rem;
-  line-height: 1.5;
 }
 
 .article__body {
@@ -669,25 +613,12 @@ body.lightbox-open {
   color: var(--muted);
 }
 
-.article__body .governing-question,
-.article__body .governing-question strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
 .article__body figure {
   margin: 2.5rem 0;
 }
 
-.article__body figure.article__figure--wide {
-  width: min(58rem, calc(100vw - (2 * var(--gutter))));
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
-
 .article__body figure img,
-.article__body figure video,
-.article__chart {
+.article__body figure video {
   width: 100%;
   height: auto;
 }
@@ -712,121 +643,15 @@ body.lightbox-open {
   text-indent: -1.25rem;
 }
 
-.research-figure {
-  width: min(52rem, calc(100vw - (2 * var(--gutter)))) !important;
-}
-
-.research-figure__image {
-  background: #ffffff;
-}
-
-.research-figure--photo .research-figure__image {
-  border: 1px solid var(--line);
-}
-
-.research-table {
-  width: min(52rem, calc(100vw - (2 * var(--gutter))));
-  margin: 2.5rem 0 2.75rem 50%;
-  overflow-x: auto;
-  transform: translateX(-50%);
-  -webkit-overflow-scrolling: touch;
-}
-
-.research-table table {
-  width: 100% !important;
-  min-width: 38rem;
-  border-collapse: collapse;
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
-
-.research-table caption {
-  margin-bottom: 0.75rem;
-  color: var(--ink);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-align: left;
-}
-
-.article__body .research-table-note {
-  width: min(52rem, calc(100vw - (2 * var(--gutter))));
-  margin: -2.2rem 0 2.75rem 50%;
-  color: var(--quiet);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  transform: translateX(-50%);
-}
-
-.research-table th,
-.research-table td {
-  padding: 0.55rem 0.65rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left !important;
-  vertical-align: top;
-}
-
-.research-table th {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.research-table th span {
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 400;
-}
-
-.research-table--persona table {
-  min-width: 52rem;
-}
-
-.research-table--persona td:last-child {
-  min-width: 18rem;
-}
-
-.research-table:focus-visible {
-  outline: 1px solid var(--quiet);
-  outline-offset: 0.25rem;
-}
-
-.equation {
-  display: block;
-  margin: 1.5rem 0;
-  overflow-x: auto;
-  color: var(--ink);
-  font-variant-numeric: lining-nums tabular-nums;
-  text-align: center;
-  white-space: nowrap;
-}
-
 .references {
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.65;
 }
 
-.references .csl-entry {
-  margin-bottom: 0.8rem;
-  padding-left: 1.25rem;
-  text-indent: -1.25rem;
-}
-
 .article__references a,
-.references a,
-.footnotes a {
+.references a {
   overflow-wrap: anywhere;
-}
-
-.footnotes {
-  margin-top: 3rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-.footnotes hr {
-  border: 0;
-  border-top: 1px solid var(--line);
 }
 
 .article__notes ol {
@@ -1086,6 +911,10 @@ body.lightbox-open {
   width: min(100%, 21rem);
   min-width: 0;
   margin: 0;
+}
+
+.project-media__link {
+  display: block;
 }
 
 .project-media__video {
